@@ -170,11 +170,28 @@ fn any_deeds_dir_is_a_tracker() {
 }
 
 #[test]
-fn init_with_deeds_dir_makes_a_repo_and_no_agents_block() {
+fn init_writes_only_the_tracker() {
+    let s = Scratch::new();
+    let project = s.path("p");
+    // Twice: rerunnable.
+    for _ in 0..2 {
+        run(&project, None, &["init"], None);
+        let made: Vec<_> = (fs::read_dir(&project).unwrap())
+            .map(|e| e.unwrap().file_name())
+            .collect();
+        assert_eq!(made, [".deeds"]);
+    }
+    assert!(project.join(".deeds/closed").is_dir());
+    let nested = s.path("p/sub");
+    let o = try_run(&nested, None, &["init"], None);
+    assert!(!o.status.success() && err(&o).contains("already exists above"));
+}
+
+#[test]
+fn init_with_deeds_dir_makes_a_repo() {
     let s = Scratch::new();
     let dir = standalone(&s);
     assert!(dir.join(".git").is_dir());
-    assert!(!s.0.join("AGENTS.md").exists() && !dir.join("AGENTS.md").exists());
     // Rerunnable.
     run(&s.0, Some(&dir), &["init"], None);
 }

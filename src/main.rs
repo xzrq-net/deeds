@@ -31,8 +31,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Create or refresh .deeds/ and the AGENTS.md block; with DEEDS_DIR
-    /// set, create that tracker and its git repo instead
+    /// Create .deeds/ here; with DEEDS_DIR set, create that tracker and its
+    /// git repo instead
     Init,
     /// Print the agent guide: workflow, tiers, note routing
     Skill,

@@ -105,12 +105,14 @@ blockers ambiguous.
 
 **Pull, not push.** No hooks, no session injection, no settings.json.
 Tracker state never belongs in the prompt; the routing policy does, and it
-is static: a short markered block upserted into AGENTS.md points at
-`deeds skill`, which prints the guide compiled into the binary, worded for the
-tracker's mode, and refuses where there is no tracker: the answer to "is
-deeds in use here" is the command failing. Two tiers with different content
-— trigger vs. policy — and no per-repo copy of the policy, so there is
-nothing to drift. Beads pushes context at SessionStart, which is the root of
+is static: a line in the user's own agent config says to run `deeds skill`,
+which prints the guide compiled into the binary, worded for the tracker's
+mode, and refuses where there is no tracker: the answer to "is deeds in use
+here" is the command failing. The trigger is the user's habit across
+projects, not a fact about any one of them, so deeds writes neither
+AGENTS.md nor a skill, and there is no per-repo copy of anything to drift.
+The cost is that an agent running without that config isn't told; it has
+only `.deeds/` itself to go by. Beads pushes context at SessionStart, which is the root of
 its five-copies-of-instructions sprawl: hooks per tool, fallback blocks for
 when hooks fail, skills for tools without hooks, dedup between the layers.
 

@@ -5,7 +5,7 @@ file per issue in `.deeds/`; the VCS is the database, the merge engine, and
 the archive. See `docs/design.md` for rationale.
 
 ```
-deeds init               # .deeds/ + AGENTS.md block; rerun to refresh
+deeds init               # create .deeds/
 deeds skill              # print the agent guide; fails with no tracker
 deeds new                # mint an issue from the file on stdin, print its path
 deeds note <id>          # append stdin to the issue's ## Log, dated
@@ -35,5 +35,12 @@ root of its own repo commits itself: each write first commits pending direct
 edits as a snapshot, then its change with the command line (for `new`, plus
 the title) as message; `deeds commit` does just the snapshot. `deeds skill`
 adapts to the mode.
+
+Agents learn about deeds from your user-level agent config, not from the
+project: `deeds init` writes no AGENTS.md or skill. A rule like this is enough,
+since `deeds skill` prints the guide or fails where there is no tracker:
+
+> My projects often use the deeds tool for task tracking. Before starting,
+> finishing or filing work, run `deeds skill` to see if it's enabled.
 
 Build: `nix build`, or `cargo build` in the devshell.
