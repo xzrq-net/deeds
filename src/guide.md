@@ -78,8 +78,6 @@ waiting.
   soon as it comes up; don't carry either in the conversation.
 - If you can state the scope in a title, file without asking. Ask first about
   fuzzy or strategic scope, or a pile of related findings.
-- An issue is roughly a commit or a PR in size. Distinct pieces of work get
-  separate issues, and work that may be handed to another session gets one.
 - Parallel agents don't pick their own work: whoever spawns them assigns
   specific issues.
 
