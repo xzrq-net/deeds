@@ -58,12 +58,10 @@ reads `ready` next.
 - `baseline`: everything else the project needs. The default. File and adjust
   freely, but raise big changes of scope with the user.
 - `nit`: drive-by nits and nice-to-haves. Yours to file, retier and consolidate.
-- `freezer`: parked. Yours to manage like nits, but don't start on one
-  unprompted.
+- `freezer`: parked. Also yours to manage, but don't start on one unprompted.
 
-Pick work from the top tier down, passing over issues that can't move until the
-user answers; `ready` lists those too. Order within a tier means nothing. Tiers
-never constrain edges: anything may block anything.
+Pick work from the top tier down. Tiers never constrain edges: anything may
+block anything.
 
 ## "For you"
 
@@ -82,8 +80,8 @@ waiting.
   fuzzy or strategic scope, or a pile of related findings.
 - An issue is roughly a commit or a PR in size. Distinct pieces of work get
   separate issues, and work that may be handed to another session gets one.
-- Parallel agents don't pick their own work or triage: whoever spawns them
-  assigns specific issues, and does the triage.
+- Parallel agents don't pick their own work: whoever spawns them assigns
+  specific issues.
 
 ## Untriaged
 
@@ -96,17 +94,10 @@ src/store.rs:412 reads the row twice; the second read can see a later write.
 EOF
 ```
 
-`jot` appends a dated entry to `untriaged.md`, beside the open issues. `ready`
-shows the list's size and age. Entries aren't work to pick up until triaged.
-
-Triage the list yourself when you have a quiet moment: a task just wrapped up, a
-light turn, a wait on something in the background. Don't wait to be asked, and
-don't hold up anything the user is waiting for. Read the whole list first, since
-entries may be related. Then settle each one: drop it, add it to an existing
-issue, file it, or fix it if the fix is small and safe, as a change of its own.
-If it hinges on the user, file the question as an issue with a `## For you`.
-Remove entries as you settle them, until the list is empty, and tell the user
-briefly what became of the batch.
+`jot` appends a dated entry to `untriaged.md`, beside the open issues; `ready`
+shows the list's size and age. When you have a quiet moment, go through the list
+and empty it: fix, file or drop entries as you see fit, and tell the user what
+became of them.
 
 ## Commands
 
