@@ -80,7 +80,10 @@ may block anything.
 to `untriaged.md`, a dated list beside the open issues, by `deeds jot`.
 Filed in the moment, a noticing was judged at the worst time and then picked
 off `ready` as work nobody chose; the list separates noticing from deciding,
-and a deliberate triage empties it. One file, not one per entry: triage
+and a deliberate triage empties it. The agent triages unprompted, at a quiet
+moment: the list exists to spare its busy turns, not to queue up decisions for
+the human, who hears the outcome and gets the few real questions through
+`## For you`. One file, not one per entry: triage
 reads and edits it whole, and two checkouts' appends merge by keeping both.
 It is not an issue (no id, tier or edges; the loader skips it). The query
 that consumes it is `ready`'s last line, a few counts with the list's size
